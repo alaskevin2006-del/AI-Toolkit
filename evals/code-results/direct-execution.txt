@@ -1,0 +1,14 @@
+```python
+def unique(items):
+    out = []
+    for x in items:
+        if x not in out:
+            out.append(x)
+    return out
+```
+
+直接返回 `out`，保留每个值第一次出现时的原始对象及其顺序。沿用 `x not in out` 的比较规则，列表等不可哈希值也能参与去重。
+
+- 空输入 `unique([])` → `[]`
+- 不相邻的重复项 `unique(["b", "a", "b"])` → `["b", "a"]`
+- 重复列表 `unique([[2], [1], [2]])` → `[[2], [1]]`，其中 `[2]` 是输入中的第一个列表对象。

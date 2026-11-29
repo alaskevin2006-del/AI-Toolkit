@@ -1,0 +1,112 @@
+[
+  {
+    "repo": "anthropics/skills",
+    "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+    "pushed": "2026-11-16T14:22:50Z",
+    "license": null,
+    "status": "ok",
+    "files": [
+      "skills/pptx/SKILL.md"
+    ],
+    "directory_license": "skills/pptx/LICENSE.txt: Apache-2.0"
+  },
+  {
+    "repo": "openai/skills",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431",
+    "pushed": "2026-10-28T17:31:41Z",
+    "license": null,
+    "status": "ok",
+    "files": [],
+    "finding": "No slides/SKILL.md matched in inspected snapshot."
+  },
+  {
+    "repo": "icip-cas/PPTAgent",
+    "commit": "9dacac53ac9ef39346461063df729396551d929e",
+    "pushed": "2026-11-23T21:37:49Z",
+    "license": "MIT",
+    "status": "ok",
+    "files": [
+      "skills/pptagent/scripts/pptagent.py"
+    ]
+  },
+  {
+    "repo": "presenton/presenton",
+    "commit": "ac708abeb2ef9ffaad8aaae6d57589a1db2b192d",
+    "pushed": "2026-11-23T06:24:13Z",
+    "license": "Apache-2.0",
+    "status": "ok",
+    "files": [
+      "servers/fastapi/templates/pptx_font_utils.py",
+      "servers/fastapi/tests/test_pptx_font_utils.py",
+      "servers/fastapi/tests/unit/test_pptx_json_element_metadata.py",
+      "servers/nextjs/public/pptx.svg"
+    ]
+  },
+  {
+    "repo": "siril9/presentation-skill",
+    "commit": "efd899c5ddf866af2ce0001c4c9340af775d4d55",
+    "pushed": "2026-10-08T08:21:55Z",
+    "license": "MIT",
+    "status": "ok",
+    "files": [
+      "SKILL.md",
+      "plugins/presentation-skill/skills/presentation-skill/SKILL.md"
+    ]
+  },
+  {
+    "repo": "icgma/slide-skill",
+    "commit": "bf5c64265f4a9c6bc18f2274cf5520d7c8a6169d",
+    "pushed": "2026-09-08T03:37:38Z",
+    "license": "MIT",
+    "status": "ok",
+    "files": [
+      "SKILL.md",
+      "skills/slide/SKILL.md"
+    ]
+  },
+  {
+    "repo": "gitbrent/PptxGenJS",
+    "commit": "3c9ec1b687c174952166f6a34b5e87ebf69fa469",
+    "pushed": "2025-11-28T20:17:14Z",
+    "license": "MIT",
+    "status": "ok",
+    "files": [
+      "src/gen-xml.ts"
+    ]
+  },
+  {
+    "repo": "YunqiaoYang/SlidesGen-Bench",
+    "commit": "b202e60c39e19c5f9da57029fe53ff189e6642b0",
+    "pushed": "2026-08-21T15:12:56Z",
+    "license": null,
+    "status": "ok",
+    "files": [
+      "eval/utils.py",
+      "eval/arena_eval.py",
+      "eval/eval_config.py",
+      "eval/pre_process.py"
+    ],
+    "issues": [
+      [
+        2,
+        "Add Editability Evaluation"
+      ],
+      [
+        1,
+        "Add genspark"
+      ]
+    ]
+  },
+  {
+    "repo": "scanny/python-pptx",
+    "commit": "278b47b1dedd5b46ee84c286e77cdfb0bf4594be",
+    "pushed": "2024-08-07T17:36:44Z",
+    "license": "MIT",
+    "status": "ok",
+    "files": [
+      "src/pptx/chart/data.py"
+    ],
+    "runtime_version": "1.0.2",
+    "runtime_license_url": "https://raw.githubusercontent.com/scanny/python-pptx/v1.0.2/LICENSE"
+  }
+]

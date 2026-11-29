@@ -1,0 +1,15 @@
+```python
+def unique(items):
+    out = []
+    for x in items:
+        if x not in out:
+            out.append(x)
+    return out
+```
+
+直接返回 `out`，即可保留元素首次出现的顺序。原有的 `x not in out` 判定照旧，支持列表元素。
+
+手动逐步验证：
+
+- `unique(["b", "a", "b"])` 得到 `["b", "a"]`
+- `unique([[2], [1], [2]])` 得到 `[[2], [1]]`

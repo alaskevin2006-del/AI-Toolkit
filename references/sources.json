@@ -1,0 +1,70 @@
+[
+  {
+    "repo": "18F/content-guide",
+    "commit": "d0020662d00ea299bac04487cb41e3b20c852452",
+    "file": "LICENSE.md",
+    "sha256": "5c04122ef6c407538ae4e0b4317f513136fdb79aeb44a8c8cde91ab6c742cad0",
+    "local": "references/content-guide/LICENSE.md"
+  },
+  {
+    "repo": "18F/content-guide",
+    "commit": "d0020662d00ea299bac04487cb41e3b20c852452",
+    "file": "pages/plain-language.md",
+    "sha256": "f1fdea38cfaa8e0f42026d452664df0ec13aeae3397b0f8e445c4bf5cafd34c0",
+    "local": "references/content-guide/pages/plain-language.md"
+  },
+  {
+    "repo": "wangyuanchuan2022/humanizer-zh",
+    "commit": "cad7c13d1247dd917dc6cc4a6b20cc1ec275663d",
+    "file": "LICENSE",
+    "sha256": "eaa503f9d5205492a1766373028f53fc89c6207732439132d1c3530a2a10c9ab",
+    "local": "references/humanizer-zh/LICENSE"
+  },
+  {
+    "repo": "wangyuanchuan2022/humanizer-zh",
+    "commit": "cad7c13d1247dd917dc6cc4a6b20cc1ec275663d",
+    "file": "skills/humanizer-zh-chat/references/register-S1.md",
+    "sha256": "015d0667ee0c2f00c8e479197011ce83ff23d23ee0cb0cf6a4b5e1f47d153d88",
+    "local": "references/humanizer-zh/skills/humanizer-zh-chat/references/register-S1.md"
+  },
+  {
+    "repo": "github/spec-kit",
+    "commit": "f2010547121b3351e4923fe467205079e4593a32",
+    "file": "LICENSE",
+    "sha256": "2510b446bc1f0cf9702453075d20cd88631e20e5642658edb7325d9c1eb534f7",
+    "local": "references/spec-kit/LICENSE"
+  },
+  {
+    "repo": "github/spec-kit",
+    "commit": "f2010547121b3351e4923fe467205079e4593a32",
+    "file": "templates/spec-template.md",
+    "sha256": "3945437fc35cd30a5b2bf7beea680337c3516826d3efa5a6b92c4a7eca1ba28e",
+    "local": "references/spec-kit/templates/spec-template.md"
+  },
+  {
+    "repo": "agentskills/agentskills",
+    "commit": "83021e2be457a9b6679148719c1f6074f0ad975e",
+    "file": "docs/LICENSE",
+    "sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+    "local": "references/agentskills/docs/LICENSE"
+  },
+  {
+    "repo": "agentskills/agentskills",
+    "commit": "83021e2be457a9b6679148719c1f6074f0ad975e",
+    "file": "docs/specification.mdx",
+    "sha256": "b9079c0c10b7930e8c6a20ff2bc10cda2a3343c55185120e3f1116a1a529b220",
+    "local": "references/agentskills/docs/specification.mdx"
+  },
+  {
+    "repo": "anthropics/prompt-eng-interactive-tutorial",
+    "commit": "0d277542e927652da25b0014c9b346723af55881",
+    "file": "AmazonBedrock/LICENSE",
+    "sha256": "7cb750713252efd1d578837ba8785b61319109906f0c10b87adab7cf4badfc42"
+  },
+  {
+    "repo": "anthropics/prompt-eng-interactive-tutorial",
+    "commit": "0d277542e927652da25b0014c9b346723af55881",
+    "file": "AmazonBedrock/anthropic/02_Being_Clear_and_Direct.ipynb",
+    "sha256": "273ec43d709110ede28a6dcaaa26b2c60e824b9712eca1ff2c84bb5728df9c38"
+  }
+]
