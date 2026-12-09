@@ -1,0 +1,86 @@
+[
+  {
+    "file": "PresentBench--PresentBench.zip",
+    "url": "https://codeload.github.com/PresentBench/PresentBench/zip/e70ff01da962274e1e3cc03f77ec435ad66c5eb6",
+    "commit": "e70ff01da962274e1e3cc03f77ec435ad66c5eb6",
+    "payload_matches": true,
+    "download_sha256": "38a6d8ef37e0d7ad0584756d6a14f7b07438b290884b9d01aced6795d2fd43d3"
+  },
+  {
+    "file": "SovereignRose--relational-attunement.zip",
+    "url": "https://codeload.github.com/SovereignRose/relational-attunement/zip/ca11d2f2c8c85b0fc6343585129a22da326b664c",
+    "commit": "ca11d2f2c8c85b0fc6343585129a22da326b664c",
+    "payload_matches": true,
+    "download_sha256": "c921eeff7454e8a6a7ef21629926a3a7b7d3a19eea074c5cb4439544239bb5c0"
+  },
+  {
+    "file": "ironyjk--howtotalk.zip",
+    "url": "https://codeload.github.com/ironyjk/howtotalk/zip/d3942a4b6392425f9ac2ec10300a795525d6583b",
+    "commit": "d3942a4b6392425f9ac2ec10300a795525d6583b",
+    "payload_matches": true,
+    "download_sha256": "bb4af0d97c3886223d4a5218c34aacb61dc9964abffebb70534702f39cdfb3a0"
+  },
+  {
+    "file": "thu-coai--Emotional-Support-Conversation.zip",
+    "url": "https://codeload.github.com/thu-coai/Emotional-Support-Conversation/zip/f262d062ad74cb39b17ea476facc81568ddcba24",
+    "commit": "f262d062ad74cb39b17ea476facc81568ddcba24",
+    "payload_matches": true,
+    "download_sha256": "3bd507ebf830ec58162907dc044241d311caf7171a1681b86ab96a0f223d97f3"
+  },
+  {
+    "file": "scutcyr--CPED.zip",
+    "url": "https://codeload.github.com/scutcyr/CPED/zip/1e4b81c28a123f22387e06664f37e5dc9322380f",
+    "commit": "1e4b81c28a123f22387e06664f37e5dc9322380f",
+    "payload_matches": true,
+    "download_sha256": "281dd72759e48041c35f5c5d259f3912983762a3f2665f26341d5b84b0ec1fa0"
+  },
+  {
+    "file": "Cognition-and-Language-Group--SocialSim.zip",
+    "url": "https://codeload.github.com/Cognition-and-Language-Group/SocialSim/zip/db086744d0e60fc81a1fa5241c76f4ef5d0819f0",
+    "commit": "db086744d0e60fc81a1fa5241c76f4ef5d0819f0",
+    "payload_matches": true,
+    "download_sha256": "36d92c07b8f258b0f357098fbefdd1336e120d6f0fd962ddedca8f222fd99ce0"
+  },
+  {
+    "file": "SillyTavern--SillyTavern.zip",
+    "url": "https://codeload.github.com/SillyTavern/SillyTavern/zip/82b64a45c34facbc98ff4b9f33c067d3ccab6a17",
+    "commit": "82b64a45c34facbc98ff4b9f33c067d3ccab6a17",
+    "payload_matches": true,
+    "download_sha256": "a3feec14b1f729f9de691d8e247bb8b1c10114d097d7725520d729edb975c25b"
+  },
+  {
+    "file": "ChatGPTNextWeb--NextChat.zip",
+    "url": "https://codeload.github.com/ChatGPTNextWeb/NextChat/zip/1d3dc331512929a4b1d3e82354e72acce33b5c7a",
+    "commit": "1d3dc331512929a4b1d3e82354e72acce33b5c7a",
+    "payload_matches": true,
+    "download_sha256": "1477d541824e94a7e92c5381f1760562d27c7d6df1ef59defc7614bcff4e999b"
+  },
+  {
+    "file": "sigoden--aichat.zip",
+    "url": "https://codeload.github.com/sigoden/aichat/zip/82976d349ad97ac9aae0655ad631dace5e2a6385",
+    "commit": "82976d349ad97ac9aae0655ad631dace5e2a6385",
+    "payload_matches": true,
+    "download_sha256": "1ebefddda9f82a6d7723dec9820571b87bf9328e632961c0ca3a5cce076e4a44"
+  },
+  {
+    "file": "TomSchimansky--CustomTkinter.zip",
+    "url": "https://codeload.github.com/TomSchimansky/CustomTkinter/zip/33a77cb1dbe40a7d869d7d13567090e21e8846af",
+    "commit": "33a77cb1dbe40a7d869d7d13567090e21e8846af",
+    "payload_matches": true,
+    "download_sha256": "e085bc62b80bb23835e5948afc393278d5e60d22860ea115d7cfbba104e2971f"
+  },
+  {
+    "file": "openai--openai-python.zip",
+    "url": "https://codeload.github.com/openai/openai-python/zip/f2b2399c8615bcc667660b5a014b8f34792e37c5",
+    "commit": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+    "payload_matches": true,
+    "download_sha256": "6b844d57791c25ca637a2912a64e32757af40a7e6a391967fea2d33b5a32c0f1"
+  },
+  {
+    "file": "jaraco--keyring.zip",
+    "url": "https://codeload.github.com/jaraco/keyring/zip/99f7ed9850aef2296352234a9ae6298129f350f9",
+    "commit": "99f7ed9850aef2296352234a9ae6298129f350f9",
+    "payload_matches": true,
+    "download_sha256": "6f87d4b20abb42ba5878b9f7a9bdc375ba5e6d6a94f207c4d79fe50cdeaecdfe"
+  }
+]

@@ -6,6 +6,10 @@ node_modules/
 .env.*
 *.pem
 *.key
+.workbuddy/
+/audit-*/
+/private/
+/inbox/
 ~$*
 
 # Original upstream payloads are local archives; publish the verified inventory.
