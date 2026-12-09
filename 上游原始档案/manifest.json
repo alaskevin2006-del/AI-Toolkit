@@ -1,0 +1,240 @@
+[
+  {
+    "file": "18F--content-guide.zip",
+    "url": "https://codeload.github.com/18F/content-guide/zip/d0020662d00ea299bac04487cb41e3b20c852452",
+    "commit": "d0020662d00ea299bac04487cb41e3b20c852452",
+    "bytes": 38496,
+    "sha256": "0bc3aa6a5e6449ceb540d5f1c2a9731f464ec04ca0e22a75c2a8164a42577c2d"
+  },
+  {
+    "file": "wangyuanchuan2022--humanizer-zh.zip",
+    "url": "https://codeload.github.com/wangyuanchuan2022/humanizer-zh/zip/cad7c13d1247dd917dc6cc4a6b20cc1ec275663d",
+    "commit": "cad7c13d1247dd917dc6cc4a6b20cc1ec275663d",
+    "bytes": 277059,
+    "sha256": "cdbcafd0ef8a2b1bcef6deebeed755e2d8d631b644cbbe8bfb55ba5444f9e779"
+  },
+  {
+    "file": "github--spec-kit.zip",
+    "url": "https://codeload.github.com/github/spec-kit/zip/f2010547121b3351e4923fe467205079e4593a32",
+    "commit": "f2010547121b3351e4923fe467205079e4593a32",
+    "bytes": 6310781,
+    "sha256": "d8c0cf054506952234f0e89f7d294ffe09e2d39a125255903d8d2750af8cb2ba"
+  },
+  {
+    "file": "agentskills--agentskills.zip",
+    "url": "https://codeload.github.com/agentskills/agentskills/zip/83021e2be457a9b6679148719c1f6074f0ad975e",
+    "commit": "83021e2be457a9b6679148719c1f6074f0ad975e",
+    "bytes": 960741,
+    "sha256": "6f8a4a0e37bd32ae8aa24818661d2d7d2d4fffd1d05e7b5d7090a24022815a05"
+  },
+  {
+    "file": "anthropics--prompt-eng-interactive-tutorial.zip",
+    "url": "https://codeload.github.com/anthropics/prompt-eng-interactive-tutorial/zip/0d277542e927652da25b0014c9b346723af55881",
+    "commit": "0d277542e927652da25b0014c9b346723af55881",
+    "bytes": 349663,
+    "sha256": "529e3a665d00301df91fa436d90857137f1199b752fe9a0525be63cef7dea330"
+  },
+  {
+    "file": "anthropics--skills.zip",
+    "url": "https://codeload.github.com/anthropics/skills/zip/e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+    "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+    "bytes": 4412021,
+    "sha256": "28cc73b0b22d9129002f027bc2420d2a0faef0313e8806d4624adb80f0c2ea08"
+  },
+  {
+    "file": "openai--skills.zip",
+    "url": "https://codeload.github.com/openai/skills/zip/49f948faa9258a0c61caceaf225e179651397431",
+    "commit": "49f948faa9258a0c61caceaf225e179651397431",
+    "bytes": 2027765,
+    "sha256": "0bdf4c58d334509076ff62d92dbe38fc5e44bcdc1d21b27cc500cccc9ec3bfe0"
+  },
+  {
+    "file": "icip-cas--PPTAgent.zip",
+    "url": "https://codeload.github.com/icip-cas/PPTAgent/zip/9dacac53ac9ef39346461063df729396551d929e",
+    "commit": "9dacac53ac9ef39346461063df729396551d929e",
+    "bytes": 8299361,
+    "sha256": "fc6492082b5676cdace9bc3e22c8788c8a7529a0d96cb885ea0fc9ff9192fb03"
+  },
+  {
+    "file": "presenton--presenton.zip",
+    "url": "https://codeload.github.com/presenton/presenton/zip/ac708abeb2ef9ffaad8aaae6d57589a1db2b192d",
+    "commit": "ac708abeb2ef9ffaad8aaae6d57589a1db2b192d",
+    "bytes": 221354290,
+    "sha256": "b495f4575c5b2386ebeabcffdd0060ff20b21ee85f6baf35e823e90933463fec"
+  },
+  {
+    "file": "siril9--presentation-skill.zip",
+    "url": "https://codeload.github.com/siril9/presentation-skill/zip/efd899c5ddf866af2ce0001c4c9340af775d4d55",
+    "commit": "efd899c5ddf866af2ce0001c4c9340af775d4d55",
+    "bytes": 37642254,
+    "sha256": "3ea6db0257c46c73abcf2454a10f7a749a458cd672670d5b0b6755cf2b43b5d4"
+  },
+  {
+    "file": "icgma--slide-skill.zip",
+    "url": "https://codeload.github.com/icgma/slide-skill/zip/bf5c64265f4a9c6bc18f2274cf5520d7c8a6169d",
+    "commit": "bf5c64265f4a9c6bc18f2274cf5520d7c8a6169d",
+    "bytes": 10607198,
+    "sha256": "c487f46f19c143adaa42b1f8719717e0c8076c1dccec56b9c617fde73058e222"
+  },
+  {
+    "file": "gitbrent--PptxGenJS.zip",
+    "url": "https://codeload.github.com/gitbrent/PptxGenJS/zip/3c9ec1b687c174952166f6a34b5e87ebf69fa469",
+    "commit": "3c9ec1b687c174952166f6a34b5e87ebf69fa469",
+    "bytes": 42058607,
+    "sha256": "0786cb28767ecf47a424ef857475d08ce4e0a398f31a4fdc604a88c31c49b46c"
+  },
+  {
+    "file": "YunqiaoYang--SlidesGen-Bench.zip",
+    "url": "https://codeload.github.com/YunqiaoYang/SlidesGen-Bench/zip/b202e60c39e19c5f9da57029fe53ff189e6642b0",
+    "commit": "b202e60c39e19c5f9da57029fe53ff189e6642b0",
+    "bytes": 445925953,
+    "sha256": "2779944e7c03fb5a31ea877041f7376acd43bed992c06265f83ed72f7f832d88"
+  },
+  {
+    "file": "scanny--python-pptx.zip",
+    "url": "https://codeload.github.com/scanny/python-pptx/zip/278b47b1dedd5b46ee84c286e77cdfb0bf4594be",
+    "commit": "278b47b1dedd5b46ee84c286e77cdfb0bf4594be",
+    "bytes": 50883223,
+    "sha256": "a16fa863e7f47d3720a6cdf9fb4007bc484c7f7e7fadb86c92f06ccd0074e5dc"
+  },
+  {
+    "file": "errata-ai--Google.zip",
+    "url": "https://codeload.github.com/errata-ai/Google/zip/f4be470aa050f694013a85552a4e1227fb45a5c9",
+    "commit": "f4be470aa050f694013a85552a4e1227fb45a5c9",
+    "bytes": 61107,
+    "sha256": "ee9625b2d9677f0352743ee2a2d700f44f0a771c5e078f62bf14dbbd06a6bf50"
+  },
+  {
+    "file": "PresentBench--PresentBench.zip",
+    "url": "https://codeload.github.com/PresentBench/PresentBench/zip/main",
+    "commit": "e70ff01da962274e1e3cc03f77ec435ad66c5eb6",
+    "bytes": 235681,
+    "sha256": "e0bc1ec7ade708e7e00433a2b5b7c8e34c424cd80b91962158284b2a8f9825c8"
+  },
+  {
+    "file": "SovereignRose--relational-attunement.zip",
+    "url": "https://codeload.github.com/SovereignRose/relational-attunement/zip/main",
+    "commit": "ca11d2f2c8c85b0fc6343585129a22da326b664c",
+    "bytes": 42002,
+    "sha256": "5e6b4de5b8083628afebdb7270c5e9ba6dfd38dca9f7c94fcbf8141c88771a40"
+  },
+  {
+    "file": "ironyjk--howtotalk.zip",
+    "url": "https://codeload.github.com/ironyjk/howtotalk/zip/master",
+    "commit": "d3942a4b6392425f9ac2ec10300a795525d6583b",
+    "bytes": 204775,
+    "sha256": "edb6f4af803d49b740336a02c774bc85dbb4d35cb633f8c5c5a372f84c4f8b09"
+  },
+  {
+    "file": "thu-coai--Emotional-Support-Conversation.zip",
+    "url": "https://codeload.github.com/thu-coai/Emotional-Support-Conversation/zip/main",
+    "commit": "f262d062ad74cb39b17ea476facc81568ddcba24",
+    "bytes": 80678586,
+    "sha256": "55cbd4d6bab36eef9e684ce994c9a530f549b7410b08b0284554659b8dc9eaac"
+  },
+  {
+    "file": "scutcyr--CPED.zip",
+    "url": "https://codeload.github.com/scutcyr/CPED/zip/main",
+    "commit": "1e4b81c28a123f22387e06664f37e5dc9322380f",
+    "bytes": 5597781,
+    "sha256": "438ab44a0828ba462e0a6bfa03836934d7916d5d898e94e531bd78eb88d66fcf"
+  },
+  {
+    "file": "Cognition-and-Language-Group--SocialSim.zip",
+    "url": "https://codeload.github.com/Cognition-and-Language-Group/SocialSim/zip/main",
+    "commit": "db086744d0e60fc81a1fa5241c76f4ef5d0819f0",
+    "bytes": 7708683,
+    "sha256": "1e4eb063e5d3e9b5ad66bfc4dd1af40d05445192b2d11c8b13f8508535584490"
+  },
+  {
+    "file": "SillyTavern--SillyTavern.zip",
+    "url": "https://codeload.github.com/SillyTavern/SillyTavern/zip/release",
+    "commit": "82b64a45c34facbc98ff4b9f33c067d3ccab6a17",
+    "bytes": 38441413,
+    "sha256": "e7dbc6c58ddae8f8950ba0f8b908e9ea794c4538955438e31b3b3ed479ea145f"
+  },
+  {
+    "file": "Sentry-AGENTS.md",
+    "url": "https://raw.githubusercontent.com/getsentry/sentry/master/AGENTS.md",
+    "commit": "",
+    "bytes": 7156,
+    "sha256": "df55f4930c8694d2924ebbc8478123e568e767acae9e3924c62259da94a8f347"
+  },
+  {
+    "file": "OpenAI-Cookbook-ExecPlans.md",
+    "url": "https://raw.githubusercontent.com/openai/openai-cookbook/main/articles/codex_exec_plans.md",
+    "commit": "",
+    "bytes": 16521,
+    "sha256": "a8f7bac9c378e853e09268518a2b4e59b8113c9f95cd53cb4144ca0d9534dc52"
+  },
+  {
+    "file": "Anki-filtered-decks.md",
+    "url": "https://raw.githubusercontent.com/ankitects/anki-manual/main/src/filtered-decks.md",
+    "commit": "",
+    "bytes": 10968,
+    "sha256": "53508fc352284fbd9245538aff1d2d6838924cf0f4e1526088e07d5ffbc46020"
+  },
+  {
+    "file": "Obsidian-Properties.md",
+    "url": "https://raw.githubusercontent.com/obsidianmd/obsidian-help/master/en/Editing%20and%20formatting/Properties.md",
+    "commit": "",
+    "bytes": 10453,
+    "sha256": "75c85e422f5e2b17c9c8fe9125b6c9b4159fd6635cefbbef6b72c3272b623db6"
+  },
+  {
+    "file": "RFC2119.txt",
+    "url": "https://www.rfc-editor.org/rfc/rfc2119.txt",
+    "commit": "",
+    "bytes": 4723,
+    "sha256": "3c2ceb7bfc84cd34720f4a5271338ab9d8280d34bdd1eb250c64306202f2ed8b"
+  },
+  {
+    "file": "Assertion-Evidence.html",
+    "url": "https://www.assertion-evidence.com/",
+    "commit": "",
+    "bytes": 42048,
+    "sha256": "bf6e5ab492067416e851179ea59ea31314e5f7424fc46ac56e0b52e81cec5aad"
+  },
+  {
+    "file": "PresentBench.html",
+    "url": "https://presentbench.github.io/",
+    "commit": "",
+    "bytes": 72076,
+    "sha256": "c5355fde7668098839cab37d62b3d729434bed752ceb202441e25feaf38532df"
+  },
+  {
+    "file": "ChatGPTNextWeb--NextChat.zip",
+    "url": "https://codeload.github.com/ChatGPTNextWeb/NextChat/zip/refs/heads/main",
+    "commit": "1d3dc331512929a4b1d3e82354e72acce33b5c7a",
+    "bytes": 7598572,
+    "sha256": "e3270689e89a0d22b2b0a630c1e3bbb1ac5eb54be43e151c6081f32d4ce0fd67"
+  },
+  {
+    "file": "sigoden--aichat.zip",
+    "url": "https://codeload.github.com/sigoden/aichat/zip/refs/heads/main",
+    "commit": "82976d349ad97ac9aae0655ad631dace5e2a6385",
+    "bytes": 1036883,
+    "sha256": "4e574defe9442edc640cbad4a073077871beaf9d5cd2f581522fda09839ca4d7"
+  },
+  {
+    "file": "TomSchimansky--CustomTkinter.zip",
+    "url": "https://codeload.github.com/TomSchimansky/CustomTkinter/zip/refs/heads/master",
+    "commit": "33a77cb1dbe40a7d869d7d13567090e21e8846af",
+    "bytes": 13001195,
+    "sha256": "80947f2de1897dc7f3fcd8d6681e2d5252dc3a365339ceeafa83f72dea726471"
+  },
+  {
+    "file": "openai--openai-python.zip",
+    "url": "https://codeload.github.com/openai/openai-python/zip/refs/heads/main",
+    "commit": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+    "bytes": 4766251,
+    "sha256": "653f8884b0413d263798cbe929b7c495128a8d766133b1bc63a702173e31eb04"
+  },
+  {
+    "file": "jaraco--keyring.zip",
+    "url": "https://codeload.github.com/jaraco/keyring/zip/refs/heads/main",
+    "commit": "99f7ed9850aef2296352234a9ae6298129f350f9",
+    "bytes": 73484,
+    "sha256": "b4dfed2beb5b110acfbbc996c859bd712f72cd4b59b015df54991e2d7e94b367"
+  }
+]

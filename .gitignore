@@ -7,3 +7,9 @@ node_modules/
 *.pem
 *.key
 ~$*
+
+# Original upstream payloads are local archives; publish the verified inventory.
+/上游原始档案/*
+!/上游原始档案/README.md
+!/上游原始档案/manifest.json
+!/上游原始档案/restore.py
