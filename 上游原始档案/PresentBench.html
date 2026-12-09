@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+    content="PresentBench is a fine-grained, rubric-based benchmark for evaluating automated real-world slide generation across diverse domains.">
+  <meta name="keywords"
+    content="PresentBench, slide generation, fine-grained rubric, benchmark, LLM">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PresentBench: A Fine-Grained Rubric-Based Benchmark for Slide Generation</title>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" type="image/png" href="./static/images/icon.png">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 1.05rem !important;
+      color: #1f2937;
+      background-color: #ffffff;
+      line-height: 1.5 !important;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .title {
+      font-family: 'Inter', sans-serif !important;
+      color: #111827 !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.02em;
+    }
+
+    .title:not(:last-child) {
+      margin-bottom: 1rem !important;
+    }
+
+    .section-light {
+      background-color: #f9fafb;
+    }
+
+    .hero-tagline {
+      font-size: 1.35rem;
+      margin-top: 1rem;
+      color: #4b5563 !important;
+      font-weight: 400;
+    }
+
+    /* Badge style */
+    .keypoint-badge {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background-color: #f3f4f6;
+      color: #374151;
+      border: 1px solid #e5e7eb;
+      margin: 0.25rem;
+      transition: all 0.2s ease;
+    }
+
+    .keypoint-badge:hover {
+      background-color: #e5e7eb;
+      transform: translateY(-1px);
+    }
+
+    /* Modern card shadow and interaction */
+    .highlight-card {
+      background: #ffffff;
+      border: 1px solid #f3f4f6;
+      border-radius: 16px;
+      padding: 1.5rem !important;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+      color: #374151;
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    }
+
+    .highlight-card .title.is-5 {
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .highlight-card.accent-blue .title.is-5 {
+      border-bottom-color: #3b82f6;
+    }
+
+    .highlight-card.accent-red .title.is-5 {
+      border-bottom-color: #ef4444;
+    }
+
+    .highlight-card.accent-green .title.is-5 {
+      border-bottom-color: #10b981;
+    }
+
+    .highlight-card.accent-yellow .title.is-5 {
+      border-bottom-color: #f59e0b;
+    }
+
+    /* Modern table styling */
+    .modern-table-container {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      margin-top: 1.5rem;
+    }
+
+    .modern-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 0 !important;
+    }
+
+    .modern-table thead {
+      background-color: #f8fafc;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .modern-table th {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #4b5563;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      border-bottom: none !important;
+    }
+
+    .modern-table td {
+      padding: 1rem 1.25rem;
+      color: #1f2937;
+      vertical-align: middle;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .modern-table tbody tr:hover {
+      background-color: #f9fafb;
+    }
+
+    .modern-table .best-score {
+      color: #dc2626;
+      font-weight: 700;
+      background-color: #fef2f2;
+    }
+
+    .modern-table .second-score {
+      color: #2563eb;
+      font-weight: 600;
+      background-color: #eff6ff;
+    }
+
+    /* Widen beyond the desktop container so cells don't wrap */
+    .leaderboard-table-container,
+    .dimension-table-container {
+      width: 92vw;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      overflow-x: auto;
+    }
+
+    .leaderboard-table-container {
+      max-width: 1320px;
+    }
+
+    .dimension-table-container {
+      max-width: 1120px;
+    }
+
+    .leaderboard-table-container .modern-table th,
+    .leaderboard-table-container .modern-table td {
+      white-space: nowrap;
+    }
+
+    /* Dimension table: keep long headers wrapping, but keep the "Tested at" and Method columns on one line */
+    .dimension-table-container .modern-table .tested-cell,
+    .dimension-table-container .modern-table th:first-child,
+    .dimension-table-container .modern-table td:first-child {
+      white-space: nowrap;
+    }
+
+    /* Code block and Markdown */
+    .code-block {
+      background: #111827;
+      color: #f3f4f6;
+      border-radius: 12px;
+      padding: 1.25rem !important;
+      font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+      font-size: 0.95rem;
+      overflow-x: auto;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .code-block span.kw {
+      color: #fbd38d;
+      font-weight: 600;
+    }
+
+    .code-block span.fn {
+      color: #93c5fd;
+    }
+
+    .code-block span.cm {
+      color: #9ca3af;
+      font-style: italic;
+    }
+
+    #markdown-container h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-top: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 0.5rem;
+    }
+
+    #markdown-container h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 1rem;
+    }
+
+    #markdown-container h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-top: 0.8rem;
+    }
+
+    /* Instructions (Markdown) paragraph spacing: paragraph spacing > line spacing */
+    #markdown-container,
+    #markdown-container p,
+    #markdown-container li {
+      line-height: 1.45 !important;
+    }
+
+    #markdown-container p,
+    #markdown-container ul,
+    #markdown-container ol,
+    #markdown-container pre,
+    #markdown-container blockquote {
+      margin: 0 0 0.3rem 0 !important;
+    }
+
+    #markdown-container p:last-child {
+      margin-bottom: 0 !important;
+    }
+
+    .content ol,
+    .content ul,
+    #markdown-container ol,
+    #markdown-container ul,
+    .hover-tip ol,
+    .hover-tip ul {
+      padding-left: 1.25rem !important;
+      margin-left: 0.5rem !important;
+      list-style-position: outside !important;
+    }
+
+    .content ol,
+    #markdown-container ol,
+    .hover-tip ol {
+      list-style-type: decimal !important;
+    }
+
+    /* Ordered list item spacing: make 1. / 2. / 3. more relaxed */
+    #markdown-container ol>li+li {
+      margin-top: 0.25rem;
+    }
+
+    /* Unordered list item spacing: make * / - bullets more relaxed */
+    #markdown-container ul>li+li {
+      margin-top: 0.25rem;
+    }
+
+    /* Beautify collapsible panels (Details) */
+    details.rubric-group {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+      overflow: hidden;
+    }
+
+    details.rubric-group:hover {
+      border-color: #d1d5db;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    details.rubric-group summary {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #f8fafc;
+      user-select: none;
+    }
+
+    details.rubric-group summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.rubric-group summary .toggle-icon {
+      transition: transform 0.3s ease;
+      color: #9ca3af;
+    }
+
+    details.rubric-group[open] summary {
+      border-bottom: 1px solid #e5e7eb;
+      background-color: #f1f5f9;
+    }
+
+    details.rubric-group[open] summary .toggle-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Tooltip effect optimization */
+    .checklist-item {
+      position: relative;
+      cursor: help;
+      padding: 0.6rem 0.25rem;
+      border-bottom: 1px solid #f3f4f6;
+      transition: background-color 0.2s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .checklist-item .checklist-label {
+      flex: 1 1 auto;
+      min-width: 0;
+      /* allow wrapping inside flex */
+    }
+
+    .checklist-item .checklist-verdict {
+      flex: 0 0 auto;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      /* align with first line of text */
+      font-size: 0.75rem;
+      line-height: 1;
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    .checklist-item .checklist-verdict.is-yes {
+      background: #10b981;
+      /* emerald */
+    }
+
+    .checklist-item .checklist-verdict.is-no {
+      background: #ef4444;
+      /* red */
+    }
+
+    .checklist-item:last-child {
+      border-bottom: none;
+    }
+
+    .checklist-item:hover {
+      background-color: #f9fafb;
+    }
+
+    /* Completely hide original inline tooltips; use only as data containers */
+    .hover-tip {
+      display: none !important;
+    }
+
+    /* Single global tooltip */
+    .hover-tip-global {
+      position: fixed;
+      z-index: 999999;
+      /* Ensure it is always on top */
+      width: 400px;
+      max-width: 90vw;
+      max-height: 280px;
+      overflow-y: auto;
+      background-color: rgba(17, 24, 39, 0.96);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+
+      /* Animation and initial state */
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .hover-tip-global.is-active {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hover-tip-global * {
+      color: #ffffff !important;
+    }
+
+    .hover-tip-global b,
+    .hover-tip-global strong {
+      color: #fbbf24 !important;
+      font-weight: 600;
+    }
+
+    .hover-tip-global h1,
+    .hover-tip-global h2,
+    .hover-tip-global h3 {
+      color: #fcd34d !important;
+      margin-bottom: 0.5rem;
+    }
+
+    .hover-tip-global p {
+      margin-bottom: 0.8rem !important;
+    }
+
+    html,
+    body,
+    .content,
+    .content p,
+    p,
+    li,
+    .content ul,
+    .content ol,
+    .content.has-text-justified {
+      font-family: 'Google Sans', 'Noto Sans', 'Castoro', sans-serif !important;
+      font-size: 1.05rem !important;
+      line-height: 1.5 !important;
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      // Rubric data paths (can be edited to switch between different papers/models)
+      const DEMO_BASE = 'demo/ICML_2025_Accelerating_LLM_Inference_with_Lossless_Speculative_Decoding_Algorithms_for_Heterogeneous_Vocabularies_Oral_6bfb95/generation_task';
+      const RUBRIC_CONFIG_URL = DEMO_BASE + '/checklist_config.json';
+      const RUBRIC_RESULTS_URL = DEMO_BASE + '/results/gemini-3-flash-preview.yaml';
+      const RUBRIC_SCORE_URL = DEMO_BASE + '/results/gemini-3-flash-preview_score.yaml';
+      const INSTRUCTIONS_URL = DEMO_BASE + '/generation_prompt.md';
+
+      // 1. Load external Markdown
+      const markdownContainer = document.getElementById('markdown-container');
+      if (markdownContainer) {
+        const cacheBust = (url) => url + (url.includes('?') ? '&' : '?') + 'v=' + Date.now();
+        fetch(cacheBust(INSTRUCTIONS_URL), { cache: 'no-store' })
+          .then(response => {
+            if (!response.ok) throw new Error('File not found');
+            return response.text();
+          })
+          .then(text => markdownContainer.innerHTML = marked.parse(text))
+          .catch(error => {
+            console.error('Markdown failed to load:', error);
+            markdownContainer.innerHTML = `<div style="color: #ef4444;"><strong>[ Failed to load ]</strong> <br>Please use a local server (e.g., Live Server) to preview this page.</div>`;
+          });
+      }
+
+      // 1.5 Dynamically load Rubric: render from checklist_config.json + results YAML
+      const rubricContainer = document.getElementById('rubric-container');
+      if (rubricContainer) {
+        const cacheBust = (url) => url + (url.includes('?') ? '&' : '?') + 'v=' + Date.now();
+        const fetchJsonNoCache = (url, notFoundMsg) =>
+          fetch(cacheBust(url), { cache: 'no-store' })
+            .then(r => r.ok ? r.json() : Promise.reject(new Error(notFoundMsg)));
+        const fetchTextNoCache = (url, notFoundMsg) =>
+          fetch(cacheBust(url), { cache: 'no-store' })
+            .then(r => r.ok ? r.text() : Promise.reject(new Error(notFoundMsg)));
+
+        Promise.all([
+          fetchJsonNoCache(RUBRIC_CONFIG_URL, 'checklist_config.json not found'),
+          fetchTextNoCache(RUBRIC_RESULTS_URL, 'results YAML not found'),
+          fetchTextNoCache(RUBRIC_SCORE_URL, 'score YAML not found')
+        ]).then(([config, resultsYaml, scoreYaml]) => {
+          const results = jsyaml.load(resultsYaml);
+          const score = jsyaml.load(scoreYaml);
+          const totalScore = (score.total?.weighted_arithmetic_mean_percent || 0).toFixed(2);
+
+          const sections = [
+            ['Presentation Fundamentals', 'material_independent', '1'],
+            ['Visual Design and Layout', 'material_independent', '2'],
+            ['Content Completeness', 'material_dependent', '1'],
+            ['Content Correctness', 'material_dependent', '2'],
+            ['Content Fidelity', 'material_dependent', '3']
+          ];
+
+          let html = `<p class="is-size-5 has-text-weight-bold" style="color: #3b82f6; margin-bottom: 0.5rem;">Total: ${totalScore} / 100 points</p>
+              <p class="is-size-6" style="color: #6b7280; margin-bottom: 1.5rem;">
+                Each dimension accounts for 20% of the total score. Hover over items to view localized evidence.
+              </p>`;
+
+          for (const [title, mainKey, subPrefix] of sections) {
+            const items = (results[mainKey] || {})[subPrefix] || {};
+            const totalItems = Object.keys(items).length;
+            const yesCount = Object.values(items).filter(v => (v.answer || '').toLowerCase() === 'yes').length;
+            const score = totalItems > 0 ? (yesCount / totalItems * 100) : 0;
+            const scoreColor = score >= 70 ? '#10b981' : score >= 60 ? '#f59e0b' : '#ef4444';
+
+            html += `<details class="rubric-group">
+                <summary>
+                  <span>${title}</span>
+                  <span style="color: ${scoreColor}; font-weight: 700; margin-left: auto; margin-right: 15px;">${score.toFixed(2)}</span>
+                  <i class="fas fa-chevron-down toggle-icon"></i>
+                </summary>
+                <div style="padding: 0.5rem 1.25rem 1rem;">
+                  <ul style="list-style: none; margin: 0; padding: 0;">`;
+
+            const sortedKeys = Object.keys(items).sort((a, b) => {
+              const pa = a.split('.').map(Number), pb = b.split('.').map(Number);
+              for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+                const va = pa[i] || 0, vb = pb[i] || 0;
+                if (va !== vb) return va - vb;
+              }
+              return 0;
+            });
+
+            for (const key of sortedKeys) {
+              const res = items[key];
+              const isChecked = (res.answer || '').toLowerCase() === 'yes' ? 'checked' : '';
+              let label, rawCriteria;
+              if (subPrefix === '3' && mainKey === 'material_dependent') {
+                const slideIdx = key.split('.').pop();
+                label = `Slide ${slideIdx} Fidelity Check`;
+                rawCriteria = (config.material_dependent?.['3']?.[key]?.criteria || '');
+              } else {
+                const req = config[mainKey]?.[subPrefix]?.[key] || {};
+                label = req.label || `Requirement ${key}`;
+                rawCriteria = req.criteria || '';
+              }
+              const criteriaHtml = (rawCriteria || '').replace(/\n/g, '<br>');
+              const evidence = (res.explanation || '').replace(/\n/g, '<br>');
+              const divider = '<div style="border-top: 1px solid rgba(255,255,255,0.25); margin: 8px 0;"></div>';
+              const hoverContent = `<b>Criteria:</b><br>${criteriaHtml}${divider}<b>Judgement:</b> ${(res.answer || '').toUpperCase()}${divider}<b>Explanation:</b><br>${evidence}`;
+              html += `<li class="checklist-item">
+                      <input type="checkbox" ${isChecked} disabled> ${label}
+                      <span class="hover-tip">${hoverContent}</span>
+                    </li>`;
+            }
+            html += `</ul></div></details>`;
+          }
+          rubricContainer.innerHTML = html;
+          initChecklistAndHover();
+        }).catch(err => {
+          console.error('Rubric failed to load:', err);
+          rubricContainer.innerHTML = `<div style="color: #ef4444;"><strong>[ Failed to load ]</strong><br>${err.message}<br>Please use a local server (e.g., Live Server) to preview this page and ensure that checklist_config.json and the results YAML files exist.</div>`;
+        });
+      }
+
+      function initChecklistAndHover() {
+        // Rubric checklist: replace disabled checkboxes with ✅/❌
+        document.querySelectorAll('.checklist-item').forEach((item) => {
+          const cb = item.querySelector('input[type="checkbox"]');
+          if (!cb) return;
+
+          const isYes = cb.checked;
+
+          const iconWrap = document.createElement('span');
+          iconWrap.className = `checklist-verdict ${isYes ? 'is-yes' : 'is-no'}`;
+          iconWrap.setAttribute('aria-hidden', 'true');
+          iconWrap.innerHTML = isYes
+            ? '<i class="fas fa-check"></i>'
+            : '<i class="fas fa-times"></i>';
+
+          const hoverTip = Array.from(item.children).find((el) => el.classList && el.classList.contains('hover-tip'));
+          const label = document.createElement('span');
+          label.className = 'checklist-label';
+
+          let node = cb.nextSibling;
+          while (node && node !== hoverTip) {
+            const next = node.nextSibling;
+            label.appendChild(node);
+            node = next;
+          }
+
+          cb.replaceWith(iconWrap);
+          if (hoverTip) item.insertBefore(label, hoverTip);
+          else item.appendChild(label);
+        });
+
+        // Global tooltip logic
+        let showTimer, hideTimer;
+        let globalTip = document.querySelector('.hover-tip-global');
+        if (!globalTip) {
+          globalTip = document.createElement('div');
+          globalTip.className = 'hover-tip-global';
+          document.body.appendChild(globalTip);
+          globalTip.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+          globalTip.addEventListener('mouseleave', () => {
+            hideTimer = setTimeout(() => globalTip.classList.remove('is-active'), 150);
+          });
+        }
+
+        document.querySelectorAll('.checklist-item').forEach(item => {
+          const inlineTip = item.querySelector('.hover-tip');
+          if (!inlineTip) return;
+
+          item.addEventListener('mouseenter', () => {
+            clearTimeout(hideTimer);
+            showTimer = setTimeout(() => {
+              if (!inlineTip.dataset.rendered) {
+                const raw = inlineTip.innerHTML.trim();
+                const escaped = raw.replace(/\*\*/g, '&#42;&#42;');
+                inlineTip.innerHTML = marked.parse(escaped);
+                inlineTip.dataset.rendered = "true";
+              }
+              globalTip.innerHTML = inlineTip.innerHTML;
+              const rect = item.getBoundingClientRect();
+              globalTip.classList.add('is-active');
+              const tipRect = globalTip.getBoundingClientRect();
+              let topPos = rect.top - tipRect.height - 10;
+              let leftPos = rect.left - 20;
+              if (topPos < 10) topPos = rect.bottom + 10;
+              if (leftPos + tipRect.width > window.innerWidth - 20) leftPos = window.innerWidth - tipRect.width - 20;
+              globalTip.style.top = topPos + 'px';
+              globalTip.style.left = leftPos + 'px';
+            }, 200);
+          });
+
+          item.addEventListener('mouseleave', () => {
+            clearTimeout(showTimer);
+            hideTimer = setTimeout(() => globalTip.classList.remove('is-active'), 150);
+          });
+        });
+      }
+
+    });
+  </script>
+</head>
+
+<body>
+
+  <section class="hero is-medium">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title" style="font-size: 2.5rem; line-height: 1.2;">
+              PresentBench: A Fine-Grained Rubric-Based Benchmark for Slide Generation
+            </h1>
+
+            <p class="hero-tagline">
+              Evaluating Automated Real-World Slide Generation with Fine-Grained, Instance-Specific Criteria.
+            </p>
+
+            <div class="is-size-5 publication-authors" style="margin-top: 1.5rem; font-weight: 500;">
+              <span class="author-block">
+                Xin-Sheng Chen<sup>1</sup>, Jiayu Zhu<sup>1</sup>, Pei-lin Li<sup>1</sup>, Hanzheng Wang<sup>1</sup>,
+                Shuojin Yang<sup>1&dagger;</sup>, Meng-Hao Guo<sup>1</sup>
+              </span>
+            </div>
+
+            <div class="is-size-6 publication-authors" style="color: #6b7280; margin-top: 0.5rem;">
+              <span class="author-block"><sup>1</sup> Tsinghua University</span><br>
+              <span class="author-block"><sup>&dagger;</sup> Corresponding author</span>
+            </div>
+
+            <div class="column has-text-centered" style="margin-top: 2rem;">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://arxiv.org/pdf/2603.07244" class="button is-normal is-rounded is-dark" style="background-color: #1f2937;">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://github.com/PresentBench/PresentBench" class="button is-normal is-rounded is-dark" target="_blank" rel="noopener noreferrer"
+                    style="background-color: #1f2937;">
+                    <span class="icon"><i class="fab fa-github"></i></span>
+                    <span>Code</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://huggingface.co/datasets/PresentBench/PresentBench" class="button is-normal is-rounded is-dark" target="_blank" rel="noopener noreferrer"
+                    style="background-color: #1f2937;">
+                    <span class="icon">🤗</span>
+                    <span>Dataset</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#leaderboard" class="button is-normal is-rounded is-dark" style="background-color: #1f2937;">
+                    <span class="icon">🏆</span>
+                    <span>Leaderboard</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+
+            <div style="margin-top: 2rem;">
+              <span class="keypoint-badge">Fine-Grained Evaluation</span>
+              <span class="keypoint-badge">Instance-Specific Rubric</span>
+              <span class="keypoint-badge">Material-Grounded</span>
+              <span class="keypoint-badge">Full Deck Generation Task</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">📄 Abstract</h2>
+          <div class="content has-text-justified" style="color: #4b5563;">
+            <p>
+              Slides serve as a critical medium for conveying information in presentation-oriented scenarios such as academia, education, and business. 
+              Despite their importance, creating high-quality slide decks remains time-consuming and cognitively demanding.
+              Recent advances in generative models, such as Nano Banana Pro, have made automated slide generation increasingly feasible.
+              However, existing evaluations of slide generation are often coarse-grained and rely on holistic judgments, making it difficult to accurately assess model capabilities or track meaningful advances in the field.
+              In practice, the lack of fine-grained, verifiable evaluation criteria poses a critical bottleneck for both research and real-world deployment.
+            </p>
+            <p>
+              In this paper, we propose PresentBench, a fine-grained, rubric-based benchmark for evaluating automated real-world slide generation.
+              It contains 238 evaluation instances, each supplemented with background materials required for slide creation.
+              Moreover, we manually design an average of 54.1 checklist items per instance, each formulated as a binary question, to enable fine-grained, instance-specific evaluation of the generated slide decks.
+            </p>
+            <p>
+              Extensive experiments show that PresentBench provides more reliable evaluation results than existing methods, and exhibits significantly stronger alignment with human preferences.
+              Furthermore, our benchmark reveals that NotebookLM significantly outperforms other slide generation methods, highlighting substantial recent progress in this domain.              
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered" style="margin-bottom: 3rem;">💡 Why PresentBench?</h2>
+
+      <div class="columns is-variable is-6">
+        <div class="column is-6">
+          <div class="highlight-card accent-blue">
+            <h3 class="title is-5">1. Instance-Specific, Fine-Grained Criteria</h3>
+            <div class="content has-text-justified" style="color: #4b5563;">
+              <p>
+                Existing evaluation frameworks often adopt instance-agnostic scoring schemes, typically relying on a judging
+                paradigm that poses the same set of general questions for all slide decks. Such evaluations fail to
+                account for instance-specific content, making it difficult to assess if a slide generation system truly 
+                follows the intended input.
+              </p>
+              <p>
+                PresentBench establishes <strong>fine-grained</strong> checklist items <strong>tailored to each slide deck instance</strong>. On average, each instance is associated with more than 50 specifically designed atomic evaluation items, converting vague qualitative grading into <strong>verifiable</strong> binary checks.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="column is-6">
+          <div class="highlight-card accent-red">
+            <h3 class="title is-5">2. Authentic, Grounded Scenarios</h3>
+            <div class="content has-text-justified" style="color: #4b5563;">
+              <p>
+                A large portion of prior work focuses on isolated subtasks or reference-free settings without grounding the task in concrete background materials. This creates a mismatch between evaluation settings and real-world usage.
+              </p>
+              <p>
+                For each instance in PresentBench, we curate authoritative background materials, such as top-tier conference papers, university course textbooks, and financial reports, and require systems to <strong>generate slides grounded in these materials</strong>. This design ensures that every task reflects realistic, end-to-end slide generation scenarios based on authentic sources.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content has-text-centered" style="margin-top: 3.5rem;">
+        <img src="static/images/introduction.png"
+          alt="Comparison between coarse-grained and fine-grained evaluation in slide generation"
+          style="width: 100%; max-width: 850px; border-radius: 8px;">
+
+        <p class="is-size-6 has-text-grey" style="margin-top: 1rem; font-style: italic;">
+          Comparison of coarse-grained, instance-agnostic (M)LLM-as-a-Judge evaluation frameworks and PresentBench.
+        </p>
+      </div>
+
+      <div class="columns is-vcentered is-centered" style="margin-top: 1rem;">
+        <div class="column is-7 has-text-centered">
+          <img src="static/images/average_scores_compare_with_ppteval.png" alt="Description of the second image"
+            style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        </div>
+
+        <div class="column is-4">
+          <div class="content">
+            <p class="is-size-6 has-text-grey" style="font-style: italic;">
+              Performance comparison of various slide generation systems on the PPTEval evaluation framework and PresentBench.
+              PresentBench adopts a stricter scoring scheme and poses a greater challenge to slide generation systems.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered" style="margin-bottom: 3rem;">📊 Experiment Results</h2>
+      <div style="margin-top: 3rem;">
+        <h3 id="leaderboard" class="title is-4 has-text-centered" style="margin-bottom: 2rem;">🏆 Leaderboard</h3>
+        <div class="modern-table-container leaderboard-table-container">
+          <table class="modern-table">
+            <thead>
+              <tr>
+                <th style="text-align: left;">Method</th>
+                <th style="text-align: center; border-left: 1px solid #e5e7eb;">Total</th>
+                <th style="text-align: center;">Academia</th>
+                <th style="text-align: center;">Advertising</th>
+                <th style="text-align: center;">Education</th>
+                <th style="text-align: center;">Economics</th>
+                <th style="text-align: center;">Talk</th>
+                <th style="text-align: center; border-left: 1px solid #e5e7eb;">Source</th>
+                <th style="text-align: center;">Tested at</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight: 600;">hwc-mmi-aippt</td>
+                <td class="best-score" style="text-align: center; border-left: 1px solid #e5e7eb;">70.8</td>
+                <td class="best-score" style="text-align: center;">72.6</td>
+                <td class="best-score" style="text-align: center;">60.1</td>
+                <td class="best-score" style="text-align: center;">71.0</td>
+                <td class="best-score" style="text-align: center;">72.8</td>
+                <td class="second-score" style="text-align: center;">66.5</td>
+                <td style="text-align: center; border-left: 1px solid #e5e7eb; white-space: normal; font-size: 0.75rem; max-width: 160px;">by Huawei Cloud Multimodal Intelligence team</td>
+                <td style="text-align: center;">2026-07</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 600;">NotebookLM</td>
+                <td class="second-score" style="text-align: center; border-left: 1px solid #e5e7eb;">62.5</td>
+                <td class="second-score" style="text-align: center;">68.6</td>
+                <td class="second-score" style="text-align: center;">54.9</td>
+                <td class="second-score" style="text-align: center;">55.0</td>
+                <td class="second-score" style="text-align: center;">58.2</td>
+                <td class="best-score" style="text-align: center;">69.2</td>
+                <td style="text-align: center; border-left: 1px solid #e5e7eb;"><a href="https://notebooklm.google/">Link</a></td>
+                <td style="text-align: center;">2026-01</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 600;">Manus 1.6</td>
+                <td style="text-align: center; font-weight: 600; border-left: 1px solid #e5e7eb;">57.8</td>
+                <td style="text-align: center;">64.0</td>
+                <td style="text-align: center;">52.4</td>
+                <td style="text-align: center;">50.7</td>
+                <td style="text-align: center;">52.8</td>
+                <td style="text-align: center;">63.0</td>
+                <td style="text-align: center; border-left: 1px solid #e5e7eb;"><a href="https://manus.im/app">Link</a></td>
+                <td style="text-align: center;">2026-01</td>
+              </tr>
+              <tr>
+                <td>Tiangong</td>
+                <td style="text-align: center; font-weight: 600; border-left: 1px solid #e5e7eb;">54.7</td>
+                <td style="text-align: center;">59.2</td>
+                <td style="text-align: center;">44.5</td>
+                <td style="text-align: center;">53.7</td>
+                <td style="text-align: center;">46.5</td>
+                <td style="text-align: center;">59.8</td>
+                <td style="text-align: center; border-left: 1px solid #e5e7eb;"><a href="https://www.tiangong.cn/">Link</a></td>
+                <td style="text-align: center;">2026-01</td>
+              </tr>
+              <tr>
+                <td>Zhipu</td>
+                <td style="text-align: center; font-weight: 600; border-left: 1px solid #e5e7eb;">53.6</td>
+                <td style="text-align: center;">57.5</td>
+                <td style="text-align: center;">41.0</td>
+                <td style="text-align: center;">52.5</td>
+                <td style="text-align: center;">47.6</td>
+                <td style="text-align: center;">59.0</td>
+                <td style="text-align: center; border-left: 1px solid #e5e7eb;"><a href="https://chatglm.cn/main/alltoolsdetail">Link</a></td>
+                <td style="text-align: center;">2026-01</td>
+              </tr>
+              <tr>
+                <td>PPTAgent v2</td>
+                <td style="text-align: center; font-weight: 600; border-left: 1px solid #e5e7eb;">50.2</td>
+                <td style="text-align: center;">53.3</td>
+                <td style="text-align: center;">46.7</td>
+                <td style="text-align: center;">46.1</td>
+                <td style="text-align: center;">46.1</td>
+                <td style="text-align: center;">56.6</td>
+                <td style="text-align: center; border-left: 1px solid #e5e7eb;"><a href="https://doi.org/10.18653/v1/2025.emnlp-main.728">Link</a></td>
+                <td style="text-align: center;">2026-01</td>
+              </tr>
+              <tr>
+                <td>Gamma</td>
+                <td style="text-align: center; font-weight: 600; border-left: 1px solid #e5e7eb;">49.2</td>
+                <td style="text-align: center;">54.4</td>
+                <td style="text-align: center;">46.7</td>
+                <td style="text-align: center;">47.8</td>
+                <td style="text-align: center;">35.1</td>
+                <td style="text-align: center;">56.3</td>
+                <td style="text-align: center; border-left: 1px solid #e5e7eb;"><a href="https://gamma.app/">Link</a></td>
+                <td style="text-align: center;">2026-01</td>
+              </tr>
+              <tr>
+                <td>Doubao</td>
+                <td style="text-align: center; font-weight: 600; border-left: 1px solid #e5e7eb;">48.0</td>
+                <td style="text-align: center;">50.3</td>
+                <td style="text-align: center;">42.9</td>
+                <td style="text-align: center;">45.4</td>
+                <td style="text-align: center;">44.0</td>
+                <td style="text-align: center;">54.7</td>
+                <td style="text-align: center; border-left: 1px solid #e5e7eb;"><a href="https://www.doubao.com/chat">Link</a></td>
+                <td style="text-align: center;">2026-01</td>
+              </tr>
+              <tr>
+                <td>Qwen</td>
+                <td style="text-align: center; font-weight: 600; border-left: 1px solid #e5e7eb;">35.9</td>
+                <td style="text-align: center;">39.4</td>
+                <td style="text-align: center;">31.9</td>
+                <td style="text-align: center;">36.6</td>
+                <td style="text-align: center;">26.5</td>
+                <td style="text-align: center;">38.6</td>
+                <td style="text-align: center; border-left: 1px solid #e5e7eb;"><a href="https://www.qianwen.com/aippt">Link</a></td>
+                <td style="text-align: center;">2026-01</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div
+          style="margin-top: 1.5rem; padding: 1rem 1.5rem; border-left: 4px solid #d1d5db; background: #f9fafb; border-radius: 0 8px 8px 0;">
+          <p style="font-size: 0.95rem; color: #6b7280; margin: 0;">
+            <em><strong>Note:</strong> Comparative results across five domains. The highest scores are
+              highlighted in <span style="color: #dc2626; font-weight: 600;">red</span>, and the second-highest scores
+              are highlighted in <span style="color: #2563eb; font-weight: 600;">blue</span>. Evaluation results are
+              mean aggregated scores over 238 instances.</em>
+          </p>
+        </div>
+        <div style="margin-top: 2.5rem;">
+          <h3 class="title is-4 has-text-centered" style="margin-bottom: 1.5rem;">📐 Dimension-wise Results</h3>
+          <div class="modern-table-container dimension-table-container">
+            <table class="modern-table">
+              <thead>
+                <tr>
+                  <th style="text-align: left;">Method</th>
+                  <th style="text-align: center;">Presentation Fundamentals</th>
+                  <th style="text-align: center;">Visual Design and Layout</th>
+                  <th style="text-align: center;">Content Completeness</th>
+                  <th style="text-align: center;">Content Correctness</th>
+                  <th style="text-align: center;">Content Fidelity</th>
+                  <th class="tested-cell" style="text-align: center;">Tested at</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight: 600;">hwc-mmi-aippt</td>
+                  <td class="best-score" style="text-align: center;">90.3</td>
+                  <td class="second-score" style="text-align: center;">61.1</td>
+                  <td class="best-score" style="text-align: center;">79.9</td>
+                  <td class="best-score" style="text-align: center;">72.2</td>
+                  <td class="second-score" style="text-align: center;">50.3</td>
+                  <td class="tested-cell" style="text-align: center;">2026-07</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">NotebookLM</td>
+                  <td class="second-score" style="text-align: center;">81.0</td>
+                  <td class="best-score" style="text-align: center;">62.8</td>
+                  <td style="text-align: center;">67.8</td>
+                  <td class="second-score" style="text-align: center;">56.0</td>
+                  <td style="text-align: center;">45.1</td>
+                  <td class="tested-cell" style="text-align: center;">2026-01</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 600;">Manus 1.6</td>
+                  <td style="text-align: center;">80.1</td>
+                  <td style="text-align: center;">53.7</td>
+                  <td style="text-align: center;">63.6</td>
+                  <td style="text-align: center;">46.2</td>
+                  <td style="text-align: center;">45.4</td>
+                  <td class="tested-cell" style="text-align: center;">2026-01</td>
+                </tr>
+                <tr>
+                  <td>Gamma</td>
+                  <td style="text-align: center;">66.9</td>
+                  <td style="text-align: center;">22.6</td>
+                  <td style="text-align: center;">54.3</td>
+                  <td style="text-align: center;">47.7</td>
+                  <td class="best-score" style="text-align: center;">54.1</td>
+                  <td class="tested-cell" style="text-align: center;">2026-01</td>
+                </tr>
+                <tr>
+                  <td>Doubao</td>
+                  <td style="text-align: center;">71.8</td>
+                  <td style="text-align: center;">40.7</td>
+                  <td style="text-align: center;">58.2</td>
+                  <td style="text-align: center;">34.7</td>
+                  <td style="text-align: center;">34.8</td>
+                  <td class="tested-cell" style="text-align: center;">2026-01</td>
+                </tr>
+                <tr>
+                  <td>Tiangong</td>
+                  <td style="text-align: center;">77.7</td>
+                  <td style="text-align: center;">47.2</td>
+                  <td class="second-score" style="text-align: center;">68.8</td>
+                  <td style="text-align: center;">45.7</td>
+                  <td style="text-align: center;">34.3</td>
+                  <td class="tested-cell" style="text-align: center;">2026-01</td>
+                </tr>
+                <tr>
+                  <td>Zhipu</td>
+                  <td style="text-align: center;">73.3</td>
+                  <td style="text-align: center;">40.6</td>
+                  <td style="text-align: center;">63.0</td>
+                  <td style="text-align: center;">47.1</td>
+                  <td style="text-align: center;">44.1</td>
+                  <td class="tested-cell" style="text-align: center;">2026-01</td>
+                </tr>
+                <tr>
+                  <td>Qwen</td>
+                  <td style="text-align: center;">53.1</td>
+                  <td style="text-align: center;">21.9</td>
+                  <td style="text-align: center;">29.7</td>
+                  <td style="text-align: center;">29.9</td>
+                  <td style="text-align: center;">44.6</td>
+                  <td class="tested-cell" style="text-align: center;">2026-01</td>
+                </tr>
+                <tr>
+                  <td>PPTAgent v2</td>
+                  <td style="text-align: center;">79.8</td>
+                  <td style="text-align: center;">44.4</td>
+                  <td style="text-align: center;">60.2</td>
+                  <td style="text-align: center;">37.9</td>
+                  <td style="text-align: center;">28.8</td>
+                  <td class="tested-cell" style="text-align: center;">2026-01</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div
+            style="margin-top: 1.25rem; padding: 1rem 1.5rem; border-left: 4px solid #d1d5db; background: #f9fafb; border-radius: 0 8px 8px 0;">
+            <p style="font-size: 0.95rem; color: #6b7280; margin: 0;">
+              <em><strong>Note:</strong> Comparative results across five evaluation dimensions. The highest scores are
+                highlighted in <span style="color: #dc2626; font-weight: 600;">red</span>, and the second-highest scores
+                are highlighted in <span style="color: #2563eb; font-weight: 600;">blue</span>.</em>
+            </p>
+          </div>
+        </div>
+      </div>
+      <br><br>
+      <h3 class="title is-4 has-text-centered" style="margin-bottom: 2rem;">✨ Highlights</h3>
+      <div class="columns is-variable is-6">
+        <div class="column">
+          <div class="highlight-card accent-blue">
+            <h3 class="title is-5">Slide Generation is Still Challenging</h3>
+            <div class="content" style="color: #4b5563;">
+              <p>
+                Even the best-performing system only reaches an overall score of <strong
+                  style="color: #111827;">62.5</strong>, indicating that grounded, end-to-end slide authoring is far
+                from solved.
+              </p>
+              <p>
+                The primary difficulty lies in <strong>long-context distillation</strong>: inputs average <strong>22.2k tokens</strong> (approximately 34 pages), requiring models to read, select, synthesize, and organize information across many dispersed facts.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="column">
+          <div class="highlight-card accent-red">
+            <h3 class="title is-5">Open-Source Systems Lag Behind</h3>
+            <div class="content" style="color: #4b5563;">
+              <p>
+                The representative open-source framework, <strong>PPTAgent (50.2)</strong>, significantly trails behind
+                <strong>NotebookLM (62.5)</strong> and <strong>Manus (57.8)</strong>.
+              </p>
+              <p>
+                This gap likely arises not only from differences in backbone models but also from proprietary end-to-end pipelines, including slide-specific long-context planning, grounding mechanisms, and advanced layout and rendering engines.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns is-variable is-6" style="margin-top: 1rem;">
+        <div class="column">
+          <div class="highlight-card accent-green">
+            <h3 class="title is-5">Visual Design is a Primary Bottleneck and Differentiator</h3>
+            <div class="content" style="color: #4b5563;">
+              <p>
+                While many systems achieve high Fundamentals scores (around 70–80), their design and layout scores are much lower, with most systems scoring in the <strong>40s</strong>.
+              </p>
+              <p>
+                Even strong content generators (such as Manus) still lag in layout quality, suggesting that better visual design will require dedicated layout and rendering pipelines, not just stronger models.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="column">
+          <div class="highlight-card accent-yellow">
+            <h3 class="title is-5">Material Grounding Remains Challenging</h3>
+            <div class="content" style="color: #4b5563;">
+              <p>
+                Content Completeness is notably higher than Correctness,
+                meaning systems often <strong>build structure but frequently make factual mistakes</strong>.
+              </p>
+              <p>
+                Content Fidelity also remains challenging even for strong systems (e.g., NotebookLM 45.1, Manus 45.4), pointing to persistent ungrounded details and hallucinations.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered" style="margin-bottom: 2rem;">⚙️ Construction & Evaluation Workflow</h2>
+
+      <div class="content has-text-justified" style="margin-bottom: 3rem;">
+        <p class="is-size-5" style="color: #4b5563; text-align: center; max-width: 800px; margin: 0 auto;">
+          By decomposing slide evaluation into verifiable, instance-specific checklist items and aggregating decisions
+          via principled scoring mechanisms, PresentBench provides reliable and interpretable signals.
+        </p>
+      </div>
+
+      <div class="highlight-card" style="margin-bottom: 2rem;">
+        <div class="columns is-variable is-6">
+          <div class="column is-6">
+            <h3 class="title is-5">Construction Stage 1 — Data Source Curation</h3>
+            <div class="content has-text-justified" style="color: #4b5563;">
+              <p>
+                The dataset comprises 238 high-quality evaluation instances, covering five major thematic categories:
+                Academia, Education, Economics, Talk, and Advertising.
+              </p>
+              <ul>
+                <li>Experts manually inspect and filter all data sources to ensure correctness, relevance, and
+                  suitability.</li>
+                <li>The average input length is approximately 22.2k tokens, with an average of 34.0 pages of material,
+                  requiring slide generation systems to process long-context information effectively.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="column is-6">
+            <h3 class="title is-5">Construction Stage 2 — Instruction & Checklist</h3>
+            <div class="content has-text-justified" style="color: #4b5563;">
+              <p>
+                To rigorously evaluate slide deck generation, we craft a highly constrained,
+                instance-specific instruction and a corresponding fine-grained checklist for each evaluation instance.
+              </p>
+              <ul>
+                <li>The instructions impose strict constraints on overall structure, faithfulness, presentation quality, visual layout, and audience tone.</li>
+                <li>The checklist is organized into two tiers: material-independent (assessing fundamental logic and
+                  visual layout) and material-dependent (verifying content completeness, accuracy, and fidelity).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content has-text-centered" style="margin: 3rem 0;">
+        <img src="static/images/pipeline.png" alt="Automated slide generation and evaluation workflow"
+          style="width: 100%; max-width: 850px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+        <p class="is-size-6 has-text-grey" style="margin-top: 1rem; font-style: italic;">
+          The construction and evaluation workflow of PresentBench.
+        </p>
+      </div>
+
+      <div class="columns">
+        <div class="column is-12">
+          <div class="highlight-card">
+            <h3 class="title is-5">Evaluation — Generation & Judgment</h3>
+            <div class="content has-text-justified" style="color: #4b5563;">
+              <p>
+                During evaluation, the slide generation system generates a slide deck based on the instructions and corresponding
+                materials.
+              </p>
+              <ol>
+                <li>A judge model utilizes the structured checklist to conduct the evaluation.</li>
+                <li>Each checklist item is verified independently and assigned a discrete verdict (e.g., satisfied or
+                  violated), along with localized evidence.</li>
+                <li>An aggregated score is computed for each evaluation dimension, calculated as the average completion
+                  rate of all checklist items within that specific dimension.</li>
+                <li>The final score for each evaluation instance is computed as the average of the five dimension scores.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered" style="margin-bottom: 3rem;">🗂️ Dataset Statistics</h2>
+
+      <div class="columns is-variable is-4">
+
+        <div class="column is-7" style="display: flex; flex-direction: column; gap: 1.5rem;">
+
+          <div class="highlight-card"
+            style="flex: 1.8; padding: 0 !important; display: flex; flex-direction: column; overflow: visible;">
+            <div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem 1.5rem;">
+              <img src="static/images/data_domain_distribution.png" alt="Distribution of PresentBench Instances"
+                style="max-height: 480px; width: 100%; object-fit: contain;">
+            </div>
+            <div
+              style="background-color: #f8fafc; padding: 0.85rem 1.25rem; border-top: 1px solid #e5e7eb; font-size: 0.875rem; color: #4b5563; text-align: center; line-height: 1.4;">
+              Distribution of PresentBench across domains and sources.
+            </div>
+          </div>
+
+          <div class="highlight-card"
+            style="flex: 1; padding: 0 !important; display: flex; flex-direction: column; overflow: hidden;">
+            <div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 1rem 1.5rem;">
+              <img src="static/images/dataset_statistics.png" alt="Input Tokens Distribution"
+                style="max-height: 180px; width: 100%; object-fit: contain;">
+            </div>
+            <div
+              style="background-color: #f8fafc; padding: 0.85rem 1.25rem; border-top: 1px solid #e5e7eb; font-size: 0.875rem; color: #4b5563; text-align: center; line-height: 1.4;">
+              Distribution of the number of input tokens (left) and checklist items (right).
+            </div>
+          </div>
+
+        </div>
+
+        <div class="column is-5" style="display: flex;">
+          <div class="highlight-card"
+            style="flex: 1; padding: 0 !important; display: flex; flex-direction: column; overflow: hidden; height: 100%;">
+
+            <div style="overflow-x: auto; flex: 1;">
+              <table class="modern-table" style="font-size: 0.95rem; margin-top: 0;">
+                <thead>
+                  <tr>
+                    <th style="text-align: left; padding: 1rem 1.25rem;">Statistics</th>
+                    <th style="text-align: right; padding: 1rem 1.25rem;">Number</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight: 600; padding: 1rem 1.25rem;">Total evaluation instances</td>
+                    <td style="text-align: right; font-weight: 700; padding: 1rem 1.25rem;">238</td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="padding: 0.4rem 1.25rem 0.4rem 2.5rem; color: #4b5563; font-size: 0.9rem; border-bottom: none;">
+                      • Academia evaluation instances</td>
+                    <td style="text-align: right; padding: 0.4rem 1.25rem; color: #4b5563; border-bottom: none;">91</td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="padding: 0.4rem 1.25rem 0.4rem 2.5rem; color: #4b5563; font-size: 0.9rem; border-bottom: none;">
+                      • Advertising evaluation instances</td>
+                    <td style="text-align: right; padding: 0.4rem 1.25rem; color: #4b5563; border-bottom: none;">16</td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="padding: 0.4rem 1.25rem 0.4rem 2.5rem; color: #4b5563; font-size: 0.9rem; border-bottom: none;">
+                      • Economics evaluation instances</td>
+                    <td style="text-align: right; padding: 0.4rem 1.25rem; color: #4b5563; border-bottom: none;">41</td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="padding: 0.4rem 1.25rem 0.4rem 2.5rem; color: #4b5563; font-size: 0.9rem; border-bottom: none;">
+                      • Education evaluation instances</td>
+                    <td style="text-align: right; padding: 0.4rem 1.25rem; color: #4b5563; border-bottom: none;">60</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 0.4rem 1.25rem 1rem 2.5rem; color: #4b5563; font-size: 0.9rem;">• Talk evaluation instances
+                    </td>
+                    <td style="text-align: right; padding: 0.4rem 1.25rem 1rem; color: #4b5563;">30</td>
+                  </tr>
+
+                  <tr>
+                    <td
+                      style="padding: 0.4rem 1.25rem 0.4rem 2.5rem; color: #4b5563; font-size: 0.9rem; border-bottom: none;">
+                      • English evaluation instances</td>
+                    <td style="text-align: right; padding: 0.4rem 1.25rem; color: #4b5563; border-bottom: none;">219
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 0.4rem 1.25rem 0.4rem 2.5rem; color: #4b5563; font-size: 0.9rem;">• Chinese
+                      evaluation instances</td>
+                    <td style="text-align: right; padding: 0.4rem 1.25rem; color: #4b5563; border-bottom: none;">19</td>
+                  </tr>
+
+                  <tr>
+                    <td style="font-weight: 600; padding: 1rem 1.25rem;">Average input tokens</td>
+                    <td style="text-align: right; font-weight: 700; padding: 1rem 1.25rem;">22.2&nbsp;×&nbsp;10³</td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="padding: 0.4rem 1.25rem 0.4rem 2.5rem; color: #4b5563; font-size: 0.9rem; border-bottom: none;">
+                      • Average instruction tokens</td>
+                    <td style="text-align: right; padding: 0.4rem 1.25rem; color: #4b5563; border-bottom: none;">
+                      2.3&nbsp;×&nbsp;10³</td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="padding: 0.4rem 1.25rem 0.4rem 2.5rem; color: #4b5563; font-size: 0.9rem; border-bottom: none;">
+                      • Average material tokens</td>
+                    <td style="text-align: right; padding: 0.4rem 1.25rem; color: #4b5563; border-bottom: none;">
+                      19.9&nbsp;×&nbsp;10³</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 0.4rem 1.25rem 1rem 1.25rem; color: #4b5563; font-size: 0.9rem;">Average
+                      material pages</td>
+                    <td style="text-align: right; padding: 0.4rem 1.25rem 1rem; color: #4b5563;">34.0</td>
+                  </tr>
+
+                  <tr>
+                    <td style="font-weight: 600; padding: 1rem 1.25rem;">Average checklist items</td>
+                    <td style="text-align: right; font-weight: 700; padding: 1rem 1.25rem;">54.1</td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="padding: 0.4rem 1.25rem 0.4rem 2.5rem; color: #4b5563; font-size: 0.9rem; border-bottom: none;">
+                      • Avg. Present. Fundamentals items</td>
+                    <td style="text-align: right; padding: 0.4rem 1.25rem; color: #4b5563; border-bottom: none;">13.0
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="padding: 0.4rem 1.25rem 0.4rem 2.5rem; color: #4b5563; font-size: 0.9rem; border-bottom: none;">
+                      • Avg. Visual Design and Layout items</td>
+                    <td style="text-align: right; padding: 0.4rem 1.25rem; color: #4b5563; border-bottom: none;">17.0
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="padding: 0.4rem 1.25rem 0.4rem 2.5rem; color: #4b5563; font-size: 0.9rem; border-bottom: none;">
+                      • Avg. Content Completeness items</td>
+                    <td style="text-align: right; padding: 0.4rem 1.25rem; color: #4b5563; border-bottom: none;">12.6
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="padding: 0.4rem 1.25rem 0.4rem 2.5rem; color: #4b5563; font-size: 0.9rem; border-bottom: none;">
+                      • Avg. Content Correctness items</td>
+                    <td style="text-align: right; padding: 0.4rem 1.25rem; color: #4b5563; border-bottom: none;">11.5
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="padding: 0.4rem 1.25rem 1rem 2.5rem; color: #4b5563; font-size: 0.9rem; border-bottom: none;">
+                      • Avg. Content Fidelity items</td>
+                    <td
+                      style="text-align: right; padding: 0.4rem 1.25rem 1rem; color: #2563eb; font-weight: 600; border-bottom: none;">
+                      Dynamic</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div
+              style="background-color: #f8fafc; padding: 0.85rem 1.25rem; border-top: 1px solid #e5e7eb; font-size: 0.875rem; color: #4b5563; line-height: 1.4;">
+              Key statistics of PresentBench. The number of Content Fidelity items varies across slide decks, which is
+              dynamic.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered" style="margin-bottom: 3rem;">🔍 PresentBench Example</h2>
+      <div class="columns is-variable is-6">
+        <div class="column is-6">
+          <h3 class="title is-5" style="margin-bottom: 1rem;"><i class="fas fa-file-pdf"
+              style="color: #ef4444; margin-right: 8px;"></i>Background Materials</h3>
+          <div class="highlight-card" style="height: 400px; padding: 0 !important; overflow: hidden; display: flex;">
+            <iframe src="demo/ICML_2025_Accelerating_LLM_Inference_with_Lossless_Speculative_Decoding_Algorithms_for_Heterogeneous_Vocabularies_Oral_6bfb95/material.pdf" width="100%" height="100%" style="border: none;"></iframe>
+          </div>
+        </div>
+
+        <div class="column is-6">
+          <h3 class="title is-5" style="margin-bottom: 1rem;"><i class="fas fa-terminal"
+              style="color: #4b5563; margin-right: 8px;"></i>Instructions</h3>
+          <div class="highlight-card"
+            style="height: 400px; overflow-y: auto; background: #f8fafc; padding: 1.5rem !important;">
+            <div id="markdown-container"
+              style="font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.9rem; color: #374151;">
+              Loading instructions...
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-variable is-6">
+
+        <div class="column is-6">
+          <h3 class="title is-5" style="margin-bottom: 1rem;"><i class="fas fa-clone"
+              style="color: #f97316; margin-right: 8px;"></i>Generated Slide Deck (by NotebookLM)</h3>
+          <div class="highlight-card" style="height: 650px; padding: 0 !important; overflow: hidden; display: flex;">
+            <iframe src="demo/ICML_2025_Accelerating_LLM_Inference_with_Lossless_Speculative_Decoding_Algorithms_for_Heterogeneous_Vocabularies_Oral_6bfb95/generation_task/results/slides.pdf" width="100%" height="100%" style="border: none;"></iframe>
+          </div>
+        </div>
+
+        <div class="column is-6">
+          <h3 class="title is-5" style="margin-bottom: 1rem;"><i class="fas fa-clipboard-check"
+              style="color: #3b82f6; margin-right: 8px;"></i>Evaluation Rubrics & Results</h3>
+          <div class="highlight-card"
+            style="height: 650px; overflow-y: auto; padding: 1.5rem !important; background: #fdfdfd;">
+            <div class="content">
+              <div id="rubric-container">
+                <p class="is-size-6" style="color: #6b7280;">Loading evaluation results...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered" style="margin-bottom: 2rem;">🧠 Evaluation Protocol</h2>
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <div class="code-block">
+            <div>PROMPT_PREFIX = <span class="cm">r"""You are an expert in evaluating talk or presentation
+                slides.</span></div>
+            <div><span class="cm">An AI agent is tasked with creating a complete, comprehensive, and
+                logically-structured slide deck suitable for a talk or presentation.</span></div>
+            <div><span class="cm">Your task is to **evaluate the slides generated by that AI agent based on the
+                requirement provided below**. The AI-generated slides are provided to you as File 1, and the material
+                that the AI agent relied on is provided to you in the subsequent files.</span></div>
+            <div><span class="cm">Please indicate whether the generated slides meet the specified requirement by
+                answering "yes" or "no". If no, provide a clear explanation of why it does not meet the requirement. If
+                possible, reference specific slides (e.g., Slide 3, Slide 5) in your explanation.</span></div>
+            <div><span class="cm">If the slides fall anywhere between fully meeting and fully failing the requirement
+                (i.e., partially meet it), you MUST classify the answer as "no". Only slides that fully satisfy the
+                requirement with no exceptions may receive "yes".</span></div>
+            <div><span class="cm">Your answer must include a `\boxed{...}`, where `...` is "yes" or "no". Aside from
+                this requirement, there are no restrictions on the response format.</span></div>
+            <div><br></div>
+            <div><span class="cm">Below is the requirement. </span></div>
+            <div><span class="cm">---</span></div>
+            <div><br></div>
+            <div><span class="cm">"""</span></div>
+            <div><br></div>
+            <div><span class="cm"># Material Dependent Evaluation Protocol</span></div>
+            <div><span class="kw">def</span> <span class="fn">evaluate_checklist_item</span>(judge_model, slides,
+              background_material, criteria):</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;prompt = PROMPT_PREFIX + criteria</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;response = judge_model.generate(prompt, context=[slides,
+              background_material])</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> match := re.search(<span
+                class="cm">r'\\boxed\{([^}]+)\}'</span>, response):</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;answer = match.group(1).strip().lower()</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> answer == <span
+                class="cm">"yes"</span>:</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span>
+              1.0</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> 0.0</div>
+            <br>
+            <div><span class="cm"># Dimension Aggregation</span></div>
+            <div><span class="kw">def</span> <span class="fn">compute_dimension_score</span>(dimension_results):</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;score = sum(dimension_results) / len(dimension_results)</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> score</div>
+            <br>
+            <div><span class="cm"># Overall Score</span></div>
+            <div><span class="kw">def</span> <span class="fn">compute_overall_score</span>(dimension_scores):</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;score = sum(dimension_scores) / len(dimension_scores) <span class="cm">#
+                len(dimension_scores) == 5</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> score</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content has-text-justified" style="margin-top: 1.5rem; text-align: center;">
+        <p style="color: #6b7280;">
+          To reduce the judge model's cognitive burden and thereby improve evaluation reliability, we evaluate each
+          checklist item in a separate call to the judge model.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered" style="margin-bottom: 2rem;">📚 BibTeX</h2>
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <pre class="code-block" style="border: 1px solid #374151;"><code>@article{chen2026presentbench,
+  title={PresentBench: A Fine-Grained Rubric-Based Benchmark for Slide Generation},
+  author={Chen, Xin-Sheng and Zhu, Jiayu and Li, Pei-lin and Wang, Hanzheng and Yang, Shuojin and Guo, Meng-Hao},
+  journal={arXiv preprint arXiv:2603.07244},
+  year={2026}
+}
+</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template"
+                target="_blank">Academic Project Page Template</a>, parts of which were adopted from the <a
+                href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              <br> This website is licensed under a <a rel="license"
+                href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+                Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
