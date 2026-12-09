@@ -2,6 +2,7 @@
 import concurrent.futures
 import json
 import shutil
+import os
 import subprocess
 import sys
 from datetime import datetime
@@ -15,7 +16,12 @@ OUT = Path(sys.argv[1]).resolve() if len(sys.argv)>1 else ROOT/'evals'/datetime.
 
 def call(prompt, dest):
     with tempfile.TemporaryDirectory() as tmp:
-        cmd=[shutil.which('codex'),'exec','--ephemeral','--skip-git-repo-check','--ignore-user-config','--ignore-rules','-s','read-only','-o',str(dest),'-']
+        binary=shutil.which(os.environ.get('AI_TOOLKIT_CODEX','codex'))
+        if not binary:
+            raise RuntimeError('设置 AI_TOOLKIT_CODEX 为已安装 Codex CLI 的完整路径')
+        cmd=[binary,'exec','--ephemeral','--skip-git-repo-check','--ignore-user-config','--ignore-rules','-s','read-only','-o',str(dest),'-']
+        if os.environ.get('AI_TOOLKIT_MODEL'):
+            cmd[2:2]=['-m',os.environ['AI_TOOLKIT_MODEL']]
         r=subprocess.run(cmd,input='只使用下面的材料。不调用工具、不访问文件。\n'+prompt,cwd=tmp,encoding='utf8',errors='replace',capture_output=True,timeout=240)
         if r.returncode or not dest.is_file():raise RuntimeError('Model run failed: '+dest.name)
         model=next((line for line in r.stderr.splitlines() if line.startswith('model:')), 'model: unreported')

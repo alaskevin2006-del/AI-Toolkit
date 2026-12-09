@@ -1,4 +1,34 @@
 # AI-Toolkit
+v0.1 的工具清单在 [tools/catalog.json](tools/catalog.json)。运行 `python tools/toolkit.py list` 可查看能力、版本、依赖和调用示例。脚本需要 Python 3.11 或更高版本。
+
+## 网页端 GPT
+将 [AI-Toolkit-Web.md](AI-Toolkit-Web.md) 上传到项目，在项目说明中写“根据任务选择合订本中的方法，完成后按合订本生成归档包”。日常只需提交任务和材料。完成后下载一个 ZIP，拖到「导入归档.cmd」。也可把一批包放进私人档案的 inbox，再双击该脚本。重复投递会复用同一任务；冲突会保留旧记录并报告文件名。[包格式与示例](tools/web.md)
+
+## 本地任务
+Codex 和 WorkBuddy 从 AGENTS.md 进入，按任务选择技能或脚本，由 Agent 执行下列步骤。默认私人档案是用户主目录下的 AI-Toolkit-Private，可设置 AI_TOOLKIT_ARCHIVE 为仓库外的独立目录。每个用户使用自己的可信本地目录。PowerShell 示例在仓库根目录执行。
+
+```powershell
+$task = python -X utf8 tools/toolkit.py begin --platform Codex --tool skill-validator --request '检查写作技能的元数据' --input skills/author-edit/SKILL.md
+python -X utf8 tools/toolkit.py run $task -- python -X utf8 vendor/skill-validator/quick_validate.py skills/author-edit
+```
+
+run 打印本次运行目录。将该目录的 stdout.bin 作为校验成果，或指定实际生成的文件，然后执行：
+
+```powershell
+python -X utf8 tools/toolkit.py finish $task --output <成果路径> --acceptance '已核对字段，正文待审阅'
+python -X utf8 tools/toolkit.py feedback <finish返回的task_id> '建议下次补充中文字段用例' --kind solution
+python -X utf8 tools/toolkit.py search skill-validator
+python -X utf8 tools/toolkit.py check
+```
+
+每份材料使用一个 --input，每件成果使用一个 --output。begin 在执行前保存输入字节。工具版本优先采用调用者提供的 --version，其次读取索引；未知记 unknown。纯写作可从 begin 直接进入 finish。每次 finish 创建不可覆盖的修订，parent_task 关联相同任务起点。生成文件使用不同的归档文件名，单文件最多 14 MB，完整本地包最多 20 MB。大成果另行保留并提交带大小和哈希的清单，注明它只归档了清单。
+
+run 保存指定命令、执行状态、耗时、可执行文件哈希与输出流；Codex CLI 使用 exec --json 时还提取实际返回的会话标识和用量。含凭据的命令不要交给运行包装器。WorkBuddy 用同一流程，--platform 改为 WorkBuddy。AI 可代填反馈的任务、工具、版本；工具修改前先 search。kind 可用 issue、hypothesis、solution、experience、preference、request、adopted、superseded。已验证经验、正式采纳、替代分别附 --evidence 说明测试或用户决定；后续状态用新记录引用旧 ID。
+
+## 引入工具和恢复
+先检索工具 ID 的历史反馈。为候选在索引增加一项，按现有条目填写用途、来源、commit、许可、依赖、调用、局限与入口。运行原版完成一个小任务并归档；获准分发的原版程序单独放 vendor，保留许可与哈希。更新索引后运行 `python tools/build_web.py` 与 `python tools/toolkit.py check`。上游资料见[来源清单](上游原始档案/manifest.json)，12 项固定提交下载核验见[逐项结果](references/pinned-downloads.json)。
+
+查看历史可运行 `git log --oneline -- <路径>` 与 `git diff 2a9b847 HEAD -- <路径>`。三项整合技能的建设前版本保留在 2a9b847。历史工具树可用 `git archive --format=zip -o ../toolkit-history.zip 2a9b847` 导出到新位置。私人档案及原始 ZIP 另做文件备份；先停止写入，再复制整个档案到独立磁盘。恢复到新的空目录，设置 AI_TOOLKIT_ARCHIVE 后运行 check。仅索引丢失时运行 reindex；若清单或对象丢失，先从备份恢复。遗留 .import.lock 只在确认没有导入进程且备份已完成后人工移除。[建设基线与验收](V0.1-验收.md)
 桌面工具库有写作、提示词和演示文稿三个入口。直接说你要的交付物即可。例如“把这段话整理成发给组员的通知”或“我想让网页版模型核对这份纪要，帮我写可复制的指令”。
 
 ## 使用
@@ -19,6 +49,6 @@ AGENTS.md 是路由；skills 是实际执行规则；references 保存冻结的�
 Windows 已装 PowerPoint 时，可用技能内 scripts/render.ps1 将 PPTX 导成逐页 PNG 并提示部分边界问题。Python 样例依赖 python-pptx==1.0.2；其他平台可用本地办公软件导出 PDF 再转图片。[实测与成品](evals/presentations/验收.md) · [开源选型](references/presentations/选择记录.md)
 
 ## 上传到 GitHub
-双击同目录的「上传工具箱.cmd」。它会把本工具箱中新增、修改、删除的非忽略文件提交并推送到 GitHub 的 main 分支；首次可能需要登录 GitHub 和配置 Git 提交身份。新增的个人资料请放在工具箱之外。若远端已有本机没有的提交，先核对合并，再次双击即可。
+「上传工具箱.cmd」现在仅运行检查并展示工作树和暂存区摘要。发布前逐文件暂存公开内容，检查 git diff --cached，按需手动提交与推送。私人会话、上游原包与审计目录默认留在本机。
 
 上游原文件、来源清单和跨电脑恢复方式见[上游原始档案](上游原始档案/README.md)。
